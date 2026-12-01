@@ -77,7 +77,7 @@ import {FormModule} from "@valtimo/form";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {HttpBackend, HttpClient, HttpClientModule} from "@angular/common/http";
 import {Injector, NgModule} from "@angular/core";
-import {LayoutModule, TranslationManagementModule} from "@valtimo/layout";
+import {CUSTOM_WIDGET_TOKEN, LayoutModule, TranslationManagementModule} from "@valtimo/layout";
 import {LoggerModule} from "ngx-logger";
 import {LoggingModule} from "@valtimo/logging";
 import {MigrationModule} from "@valtimo/migration";
@@ -98,7 +98,7 @@ import {TranslateLoader, TranslateModule} from "@ngx-translate/core";
 import {environment} from "../environments/environment";
 import {registerDocumentenApiFormioUploadComponent, ZgwModule} from "@valtimo/zgw";
 
-import {ParentChildPluginModule, parentChildPluginSpecification,} from "@valtimo-plugins/parent-child-plugin";
+import {ParentChildrenListComponent, ParentChildPluginModule, parentChildPluginSpecification,} from "@valtimo-plugins/parent-child-plugin";
 
 export function tabsFactory() {
   return new Map<string, object>([
@@ -193,6 +193,10 @@ export function tabsFactory() {
         parentChildPluginSpecification,
         zakenApiPluginSpecification,
       ],
+    },
+    {
+      provide: CUSTOM_WIDGET_TOKEN,
+      useValue: {"parent-children-list": ParentChildrenListComponent},
     },
   ],
   bootstrap: [AppComponent],

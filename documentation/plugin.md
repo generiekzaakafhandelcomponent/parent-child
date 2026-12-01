@@ -22,7 +22,7 @@ bovenliggende document, waarbij lijsten optioneel worden samengevoegd.
 
 ```kotlin
 dependencies {
-    implementation("com.ritense.valtimoplugins:parent-child-plugin:1.2.0")
+    implementation("com.ritense.valtimoplugins:parent-child-plugin:1.3.0")
 }
 ```
 
@@ -31,7 +31,7 @@ dependencies {
 ```json
 {
   "dependencies": {
-    "@valtimo-plugins/parent-child-plugin": "1.2.0"
+    "@valtimo-plugins/parent-child-plugin": "1.3.0"
   }
 }
 ```
@@ -164,6 +164,80 @@ in de vakantie (bovenliggend document):
   }
 }
 ```
+
+## Displaying childs with parent
+
+*Sinds 1.3.0.* De plugin bevat een custom case-widget, `ParentChildrenListComponent`, die in het dossier
+van een bovenliggend document alle onderliggende (CHILD) documenten als tabel toont: één rij per
+onderliggend document, met kolommen die je zelf kiest.
+
+### Registreren
+
+Registreer de component in je `app.module.ts` onder de component key `parent-children-list`:
+
+```typescript
+import {CUSTOM_WIDGET_TOKEN} from '@valtimo/layout';
+import {ParentChildrenListComponent} from '@valtimo-plugins/parent-child-plugin';
+
+@NgModule({
+    providers: [
+        {
+            provide: CUSTOM_WIDGET_TOKEN,
+            useValue: {'parent-children-list': ParentChildrenListComponent},
+        },
+    ],
+})
+```
+
+### Configureren
+
+Voeg in een widget-tab van het dossier een widget toe van het type **custom** en kies als
+Angular-component `parent-children-list`. Elk sleutel-waardepaar wordt één kolom:
+
+- **Sleutel** — de kolomtitel, met een volgnummer ervoor: `1. Name`, `2. Age`. Het volgnummer bepaalt
+  de volgorde van de kolommen en wordt niet getoond. Valtimo slaat de paren op in een JSONB-kolom die
+  de volgorde van sleutels niet bewaart; zonder volgnummer kan de volgorde na opslaan veranderen.
+  Sleutels zonder volgnummer komen na de genummerde kolommen. Het nummer moet gevolgd worden door een
+  punt (`1. Name`, niet `1 Name`).
+- **Waarde** — een `doc:`-pad naar een veld in het onderliggende document: een JSON pointer
+  (`doc:/name`) of een pad met punten (`doc:name.first`).
+
+Voorbeeld als widget-tab-configuratie:
+
+```json
+{
+  "type": "custom",
+  "key": "participants",
+  "title": "Participants",
+  "width": 4,
+  "highContrast": false,
+  "properties": {
+    "componentKey": "parent-children-list",
+    "componentValue": {
+      "1. Name": "doc:/name",
+      "2. Age": "doc:/age",
+      "3. Vegetarian": "doc:/vegetarian",
+      "4. Activities": "doc:/activities"
+    }
+  }
+}
+```
+
+### Weergave
+
+- Lijsten worden getoond als door komma's gescheiden waarden; een ontbrekend veld geeft een lege cel.
+- Een klik op een rij, Enter op een geselecteerde rij of een klik op de pijl (↗) in de laatste kolom
+  opent het onderliggende dossier in een nieuw tabblad.
+- Zonder onderliggende documenten toont de tabel één rij met `-`.
+- Onder de tabel staat paginering met standaard 10 rijen per pagina; de gebruiker kan kiezen uit 10,
+  20 of 50 rijen.
+
+Beperkingen:
+
+- Alleen `doc:`-paden naar de inhoud van het onderliggende document worden ondersteund; andere
+  prefixen (zoals `case:`) geven een lege cel.
+- Alleen de onderliggende documenten van de getoonde pagina worden opgehaald, elk met een eigen
+  request.
 
 ## Usage
 

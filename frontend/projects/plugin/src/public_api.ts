@@ -25,3 +25,4 @@ export * from "./lib/plugins/parent-child-plugin/components/parent-child-plugin-
 export * from "./lib/plugins/parent-child-plugin/components/parent-child-action-configuration/parent-child-action-configuration.component";
 export * from "./lib/plugins/parent-child-plugin/components/sync-to-children-configuration/sync-to-children-configuration.component";
 export * from "./lib/plugins/parent-child-plugin/components/sync-to-parent-configuration/sync-to-parent-configuration.component";
+export * from "./lib/plugins/parent-child-plugin/components/parent-children-list/parent-children-list.component";

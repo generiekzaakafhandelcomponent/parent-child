@@ -1,0 +1,70 @@
+<!--
+  ~ Copyright 2026 Ritense BV, the Netherlands.
+  ~
+  ~ Licensed under EUPL, Version 1.2 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~ https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" basis,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<table class="cds--data-table cds--data-table--sm" style="width: 100%">
+  <thead>
+    <tr>
+      <th *ngFor="let title of titles" scope="col">
+        <div class="cds--table-header-label">{{ title }}</div>
+      </th>
+      <th scope="col"><span class="cds--visually-hidden">Link</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <ng-container *ngIf="rows$ | async as rows; else loading">
+      <tr
+        *ngFor="let row of rows"
+        role="link"
+        tabindex="0"
+        style="cursor: pointer"
+        (click)="open(row)"
+        (keydown.enter)="open(row)"
+      >
+        <td *ngFor="let value of row.values">{{ value }}</td>
+        <td style="width: 2rem; text-align: right">
+          <a
+            [routerLink]="row.link"
+            target="_blank"
+            rel="noopener"
+            aria-label="Open in new tab"
+            title="Open in new tab"
+            tabindex="-1"
+            (click)="$event.stopPropagation()"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M10 6L10 8 22.59 8 6 24.59 7.41 26 24 9.41 24 22 26 22 26 6 10 6z" />
+            </svg>
+          </a>
+        </td>
+      </tr>
+      <tr *ngIf="rows.length === 0">
+        <td [attr.colspan]="titles.length + 1">-</td>
+      </tr>
+    </ng-container>
+    <ng-template #loading>
+      <tr>
+        <td [attr.colspan]="titles.length + 1">…</td>
+      </tr>
+    </ng-template>
+  </tbody>
+</table>
+
+<cds-pagination
+  *ngIf="paginationModel.totalDataLength > 0"
+  [model]="paginationModel"
+  [itemsPerPageOptions]="[10, 20, 50]"
+  (selectPage)="selectPage($event)"
+></cds-pagination>
