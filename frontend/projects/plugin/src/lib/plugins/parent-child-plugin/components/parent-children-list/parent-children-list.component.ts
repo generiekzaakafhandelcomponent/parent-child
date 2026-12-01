@@ -15,11 +15,10 @@
  */
 
 import {Component, inject, Input} from "@angular/core";
-import {CommonModule} from "@angular/common";
-import {ActivatedRoute, Router, RouterLink} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 import {DocumentService} from "@valtimo/document";
 import {CustomWidget} from "@valtimo/layout";
-import {PaginationModel, PaginationModule} from "carbon-components-angular";
+import {PaginationModel} from "carbon-components-angular";
 import {BehaviorSubject, combineLatest, forkJoin, map, Observable, of, shareReplay, switchMap, tap} from "rxjs";
 
 interface DocumentRelation {
@@ -39,10 +38,9 @@ interface ChildCaseRow {
  * the optional number prefix sets the column order and is not shown.
  */
 @Component({
-  standalone: true,
+  standalone: false,
   selector: "valtimo-parent-children-list",
   templateUrl: "./parent-children-list.component.html",
-  imports: [CommonModule, RouterLink, PaginationModule],
 })
 export class ParentChildrenListComponent {
   // The widget editor stores each key/value pair directly in componentValue; read them from the whole config.

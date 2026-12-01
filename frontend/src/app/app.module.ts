@@ -194,10 +194,6 @@ export function tabsFactory() {
         zakenApiPluginSpecification,
       ],
     },
-    {
-      provide: CUSTOM_WIDGET_TOKEN,
-      useValue: {"parent-children-list": ParentChildrenListComponent},
-    },
   ],
   bootstrap: [AppComponent],
 })

@@ -17,12 +17,15 @@
 import {NgModule} from "@angular/core";
 import {CommonModule} from "@angular/common";
 import {PluginTranslatePipeModule} from "@valtimo/plugin";
-import {ButtonModule, CheckboxModule, InputModule as CarbonInputModule} from "carbon-components-angular";
+import {RouterModule} from "@angular/router";
+import {ButtonModule, CheckboxModule, InputModule as CarbonInputModule, PaginationModule} from "carbon-components-angular";
 import {CarbonMultiInputModule, FormModule, InputModule as ValtimoInputModule} from "@valtimo/components";
 import {ParentChildPluginConfigurationComponent} from "./components/parent-child-plugin-configuration/parent-child-plugin-configuration.component";
 import {ParentChildActionConfigurationComponent} from "./components/parent-child-action-configuration/parent-child-action-configuration.component";
 import {SyncToChildrenConfigurationComponent} from "./components/sync-to-children-configuration/sync-to-children-configuration.component";
 import {SyncToParentConfigurationComponent} from "./components/sync-to-parent-configuration/sync-to-parent-configuration.component";
+import {ParentChildrenListComponent} from "./components/parent-children-list/parent-children-list.component";
+import {CUSTOM_WIDGET_TOKEN} from "@valtimo/layout";
 
 @NgModule({
   declarations: [
@@ -30,14 +33,22 @@ import {SyncToParentConfigurationComponent} from "./components/sync-to-parent-co
     ParentChildActionConfigurationComponent,
     SyncToChildrenConfigurationComponent,
     SyncToParentConfigurationComponent,
+    ParentChildrenListComponent,
   ],
-  imports: [CommonModule, PluginTranslatePipeModule, FormModule, ValtimoInputModule, CarbonMultiInputModule, ButtonModule, CheckboxModule, CarbonInputModule],
+  imports: [CommonModule, PluginTranslatePipeModule, FormModule, ValtimoInputModule, CarbonMultiInputModule, ButtonModule, CheckboxModule, CarbonInputModule, PaginationModule, RouterModule],
   exports: [
     ParentChildPluginConfigurationComponent,
     ParentChildActionConfigurationComponent,
     SyncToChildrenConfigurationComponent,
     SyncToParentConfigurationComponent,
+    ParentChildrenListComponent,
   ],
+  providers: [
+    {
+      provide: CUSTOM_WIDGET_TOKEN,
+      useValue: {"parent-children-list": ParentChildrenListComponent},
+    },
+  ]
 })
 export class ParentChildPluginModule {
 }

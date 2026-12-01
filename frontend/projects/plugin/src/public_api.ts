@@ -26,3 +26,5 @@ export * from "./lib/plugins/parent-child-plugin/components/parent-child-action-
 export * from "./lib/plugins/parent-child-plugin/components/sync-to-children-configuration/sync-to-children-configuration.component";
 export * from "./lib/plugins/parent-child-plugin/components/sync-to-parent-configuration/sync-to-parent-configuration.component";
 export * from "./lib/plugins/parent-child-plugin/components/parent-children-list/parent-children-list.component";
+
+export const PARENT_CHILDREN_LIST_WIDGET_KEY = 'parent-children-list' as const;
