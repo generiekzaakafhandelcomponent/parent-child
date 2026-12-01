@@ -88,6 +88,22 @@
                         ]
                     ]
                 }
+            },
+            {
+                "type": "custom",
+                "key": "participants",
+                "title": "Participants",
+                "width": 4,
+                "highContrast": false,
+                "properties": {
+                    "componentKey": "parent-children-list",
+                    "componentValue": {
+                        "1. Name": "doc:/name",
+                        "2. Age": "doc:/age",
+                        "3. Vegetarian": "doc:/vegetarian",
+                        "4. Activities": "doc:/activities"
+                    }
+                }
             }
         ]
     }

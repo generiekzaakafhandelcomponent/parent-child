@@ -2,6 +2,12 @@
 
 Overzicht van wijzigingen per versie van de Parent Child-plugin.
 
+## 1.3.0
+
+- Nieuwe custom case-widget **parent children list** (`componentKey` `parent-children-list`): toont de
+  onderliggende (CHILD) documenten van een dossier als tabel, met per kolom een titel en een JSON
+  pointer naar een veld in het onderliggende document.
+
 ## 1.2.0
 
 - Nieuwe actie **sync to parent**: kopieert geconfigureerde onderdelen van het huidige (onderliggende)
