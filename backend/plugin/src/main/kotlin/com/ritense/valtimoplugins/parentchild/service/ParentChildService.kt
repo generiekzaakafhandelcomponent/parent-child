@@ -16,10 +16,6 @@
 
 package com.ritense.valtimoplugins.parentchild.service
 
-import com.fasterxml.jackson.core.JsonPointer
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.node.ArrayNode
-import com.fasterxml.jackson.databind.node.ObjectNode
 import com.ritense.document.domain.impl.JsonSchemaDocumentId
 import com.ritense.document.domain.impl.relation.JsonSchemaDocumentRelation
 import com.ritense.document.domain.relation.DocumentRelationType
@@ -31,6 +27,10 @@ import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.transaction.TransactionDefinition
 import org.springframework.transaction.annotation.Transactional
 import org.springframework.transaction.support.TransactionTemplate
+import tools.jackson.core.JsonPointer
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.node.ArrayNode
+import tools.jackson.databind.node.ObjectNode
 
 private val logger = KotlinLogging.logger {}
 
@@ -50,7 +50,10 @@ class ParentChildService(
      * document, and the reciprocal CHILD relation is assigned to the parent document.
      */
     @Transactional
-    fun connectParentDocument(childDocumentId: String, parentDocumentId: String) {
+    fun connectParentDocument(
+        childDocumentId: String,
+        parentDocumentId: String,
+    ) {
         val childId = JsonSchemaDocumentId.existingId(childDocumentId)
         val parentId = JsonSchemaDocumentId.existingId(parentDocumentId)
 
@@ -129,7 +132,7 @@ class ParentChildService(
 
         val childContent = child.content().asJson()
         val parent = documentService.get(parentIds.single().toString())
-        val content = parent.content().asJson().deepCopy<ObjectNode>()
+        val content = parent.content().asJson().deepCopy() as ObjectNode
         mappings.forEach { mapping ->
             val node =
                 childContent.at(mapping.source).takeUnless { it.isMissingNode }
@@ -153,7 +156,7 @@ class ParentChildService(
         sourceNodes: Map<NodeMapping, JsonNode>,
     ) {
         val child = documentService.get(childDocumentId)
-        val content = child.content().asJson().deepCopy<ObjectNode>()
+        val content = child.content().asJson().deepCopy() as ObjectNode
         sourceNodes.forEach { (mapping, node) -> setAt(content, mapping.target, node.deepCopy()) }
         documentService.modifyDocument(child, content)
     }
@@ -172,6 +175,6 @@ class ParentChildService(
             parentNode = parentNode.get(name) as? ObjectNode ?: parentNode.putObject(name)
             current = current.tail()
         }
-        parentNode.set<JsonNode>(current.matchingProperty, value)
+        parentNode.set(current.matchingProperty, value)
     }
 }
