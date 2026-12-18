@@ -16,8 +16,6 @@
 
 package com.ritense.valtimoplugins.parentchild.service
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.document.domain.Document
 import com.ritense.document.domain.DocumentContent
 import com.ritense.document.domain.impl.JsonSchemaDocumentId
@@ -37,17 +35,20 @@ import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import org.springframework.transaction.PlatformTransactionManager
+import org.springframework.transaction.support.SimpleTransactionStatus
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
 import kotlin.test.assertEquals
 
 class ParentChildServiceTest {
-
     private val documentService: DocumentService = mock()
-    private val transactionManager: PlatformTransactionManager = mock()
+    private val transactionManager: PlatformTransactionManager =
+        mock { on { getTransaction(any()) } doReturn SimpleTransactionStatus() }
     private val parentChildService = ParentChildService(documentService, transactionManager)
     private val objectMapper = ObjectMapper()
 
     @Test
-    fun `should assign a PARENT relation to the child document and the reciprocal CHILD relation to the parent document`() {
+    fun `should assign a PARENT relation to the child and the reciprocal CHILD relation to the parent`() {
         val childDocumentId = "f3c1a1a0-1111-4a1a-8a1a-000000000001"
         val parentDocumentId = "f3c1a1a0-2222-4a1a-8a1a-000000000002"
 

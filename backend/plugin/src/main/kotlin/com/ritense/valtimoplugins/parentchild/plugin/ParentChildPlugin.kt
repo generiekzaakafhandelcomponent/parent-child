@@ -48,8 +48,9 @@ open class ParentChildPlugin(
     @PluginAction(
         key = "connect-parent",
         title = "connect parent",
-        description = "Links the current document to a parent document by adding a PARENT relation to the " +
-            "current document and a CHILD relation to the parent document.",
+        description =
+            "Links the current document to a parent document by adding a PARENT relation to the " +
+                "current document and a CHILD relation to the parent document.",
         activityTypes = [SERVICE_TASK_START],
     )
     open fun connectParentDocument(
